@@ -85,6 +85,11 @@ def main(argv: list[str] | None = None) -> int:
     paths.configure_console()
     paths.configure_state()
 
+    argv = list(sys.argv[1:] if argv is None else argv)
+    # 不带子命令时默认走交互式导出：双击 .cmd 就是这个场景
+    if not argv:
+        argv = ["export"]
+
     parser = build_parser()
     args = parser.parse_args(argv)
 

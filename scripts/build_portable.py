@@ -80,30 +80,79 @@ def download(version: str) -> Path:
 
 
 def patch_pth(runtime: Path) -> None:
-    """让内置解释器认识 Lib\\site-packages（embeddable 默认是隔离的）。"""
+    """让内置解释器认识项目根目录和 Lib\\site-packages。
+
+    embeddable 包的 ._pth 一旦存在就进入隔离模式：sys.path 只由它决定，
+    PYTHONPATH 会被忽略。所以必须把「上一级目录」（也就是包根，含 ytk/ 与 vendor/）
+    显式写进去，否则 `python -m ytk` 找不到模块。
+    """
     candidates = sorted(runtime.glob("python*._pth"))
     if not candidates:
         raise SystemExit("找不到 ._pth 文件，Python 版本可能不支持")
     pth = candidates[0]
-    lines = ["python" + pth.stem.split("python")[-1].replace(".", "") + ".zip", ".", r"Lib\site-packages"]
-    pth.write_text("\r\n".join(lines) + "\r\n", encoding="ascii")
-    print(f"已改 {pth.name}")
+    stem = pth.stem.replace("python", "").replace(".", "")
+    lines = [f"python{stem}.zip", ".", "..", r"Lib\site-packages"]
+    # 必须按字节写：文本模式会把 \r\n 再翻译一次，变成 \r\r\n
+    pth.write_bytes(("\r\n".join(lines) + "\r\n").encode("ascii"))
+    print(f"已改 {pth.name}：{' / '.join(lines)}")
 
 
 def install_pypdf(runtime: Path) -> None:
-    """把 pypdf 装进内置解释器，让 merge 子命令开箱可用。"""
+    """把 pypdf 放进内置解释器，让 merge 子命令开箱可用。
+
+    embeddable 包里没有 pip，所以先试 pip，失败就退回复制本地 .pylibs。
+    """
     target = runtime / "Lib" / "site-packages"
     target.mkdir(parents=True, exist_ok=True)
     python = runtime / "python.exe"
+
     try:
         subprocess.run(
             [str(python), "-m", "pip", "install", "--quiet", "--no-cache-dir",
              "--target", str(target), "pypdf"],
             check=True,
+            capture_output=True,
         )
-        print("已安装 pypdf")
-    except Exception as exc:  # noqa: BLE001 - embeddable 可能没有 pip
-        print(f"跳过 pypdf（{exc}）；merge 子命令将不可用，可手动放到 runtime\\Lib\\site-packages")
+        print("已安装 pypdf（pip）")
+        return
+    except Exception:  # noqa: BLE001 - embeddable 通常没有 pip
+        pass
+
+    # embeddable 不带 pip：先下载 get-pip.py 引导，再装
+    try:
+        bootstrap = CACHE / "get-pip.py"
+        if not bootstrap.exists():
+            CACHE.mkdir(parents=True, exist_ok=True)
+            print("下载 get-pip.py 引导 pip")
+            request = urllib.request.Request(
+                "https://bootstrap.pypa.io/get-pip.py", headers={"User-Agent": "ytk-build"}
+            )
+            with urllib.request.urlopen(request, timeout=120) as response:
+                bootstrap.write_bytes(response.read())
+        subprocess.run([str(python), str(bootstrap), "--quiet"], check=True, capture_output=True)
+        subprocess.run(
+            [str(python), "-m", "pip", "install", "--quiet", "--no-cache-dir",
+             "--target", str(target), "pypdf"],
+            check=True,
+            capture_output=True,
+        )
+        print("已安装 pypdf（get-pip 引导）")
+        return
+    except Exception as exc:  # noqa: BLE001 - 离线构建时允许失败
+        print(f"get-pip 失败：{exc}")
+
+    local = ROOT / ".pylibs"
+    if (local / "pypdf").is_dir():
+        for item in local.iterdir():
+            destination = target / item.name
+            if item.is_dir():
+                shutil.copytree(item, destination, dirs_exist_ok=True)
+            else:
+                shutil.copy2(item, destination)
+        print("已复制本地 .pylibs 里的 pypdf")
+        return
+
+    print("跳过 pypdf（内置包没有 pip，本地也没有 .pylibs）；merge 子命令将不可用")
 
 
 def build(version: str, out: Path) -> Path:
@@ -124,7 +173,7 @@ def build(version: str, out: Path) -> Path:
     for name in ("README.md", "LICENSE", "NOTICE.md"):
         shutil.copy2(ROOT / name, package / name)
 
-    (package / "导出课件.cmd").write_text(LAUNCHER.replace("\n", "\r\n"), encoding="ascii")
+    (package / "导出课件.cmd").write_bytes(LAUNCHER.replace("\n", "\r\n").encode("ascii"))
     install_pypdf(runtime)
     return package
 

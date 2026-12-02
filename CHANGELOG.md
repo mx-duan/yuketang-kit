@@ -4,7 +4,10 @@
 
 - README 顶部增加终端示意图 `docs/demo.svg`，由 `scripts/make_demo_svg.py` 生成（纯 SVG，无外部依赖）
 - 新增 `CONTRIBUTING.md`：项目定位、升级上游的步骤、四条不能破的约束
-- 新增 `tests/test_paths.py`：默认输出目录、XDG 重定向、状态目录可写
+- 新增 `tests/test_paths.py`、`tests/test_cli.py`
+- `python -m ytk` 不带子命令时默认走交互式导出（双击 `.cmd` 即此场景）
+- 修复便携打包的三个问题：`._pth` 漏了项目根目录导致 `-m ytk` 找不到包；
+  embeddable 没有 pip 导致装不上 pypdf；文本模式写文件把 CRLF 变成 `\r\r\n`
 
 ## v0.1.0（2026-12-02）
 
