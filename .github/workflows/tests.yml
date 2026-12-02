@@ -10,13 +10,27 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python: ["3.9", "3.11", "3.13"]
+        # 3.9 已于 2025-10 停止维护，不再纳入；低版本兼容性靠 from __future__ import annotations 保证
+        python: ["3.10", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
+
+      # 出问题先看这一段，能省掉大部分猜测
+      - name: 打印环境
+        shell: pwsh
+        run: |
+          python --version
+          python -m pip --version
+          git --version
+          git config --get core.autocrlf
+          $p = "scripts/导出课件.cmd"
+          $b = [System.IO.File]::ReadAllBytes($p)
+          "cmd 字节数: $($b.Length)"
+          "CRLF: " + ([regex]::Matches([System.Text.Encoding]::ASCII.GetString($b), "`r`n")).Count
 
       - name: 装可选依赖
         run: python -m pip install --quiet pypdf
@@ -37,7 +51,8 @@ jobs:
           $bytes = [System.IO.File]::ReadAllBytes($p)
           $text = [System.Text.Encoding]::ASCII.GetString($bytes)
           $bare = ([regex]::Matches($text, "(?<!`r)`n")).Count
-          $wide = ($bytes | Where-Object { $_ -gt 127 }).Count
+          $wide = @($bytes | Where-Object { $_ -gt 127 }).Count
+          "裸 LF: $bare  非 ASCII: $wide"
           if ($bare -ne 0) { throw "发现 $bare 个裸 LF，cmd 会解析错乱" }
           if ($wide -ne 0) { throw "发现 $wide 个非 ASCII 字节" }
           Write-Host "OK"

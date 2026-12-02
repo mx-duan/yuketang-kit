@@ -1,7 +1,7 @@
 # 只放工具配置；本项目不作为 Python 包发布（vendor 里有上游源码，直接跑）
 [tool.ruff]
 line-length = 110
-target-version = "py39"
+target-version = "py310"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B"]

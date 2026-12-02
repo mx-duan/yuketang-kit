@@ -42,7 +42,7 @@ def check() -> list[tuple[bool, str, str]]:
     rows: list[tuple[bool, str, str]] = []
 
     version = ".".join(str(part) for part in sys.version_info[:3])
-    rows.append((sys.version_info >= (3, 9), "Python", f"{version}（需要 3.9+）"))
+    rows.append((sys.version_info >= (3, 10), "Python", f"{version}（需要 3.10+）"))
 
     rows.append((VENDOR.is_dir(), "vendor 目录", str(VENDOR)))
     try:

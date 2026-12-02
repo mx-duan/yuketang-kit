@@ -34,7 +34,7 @@ python -m unittest discover -s tests -v
 python -m ytk doctor
 ```
 
-风格：4 空格缩进、单行 110 列、`from __future__ import annotations`（兼容 3.9）。
+风格：4 空格缩进、单行 110 列、`from __future__ import annotations`（兼容低版本）。
 配置在 `pyproject.toml` 的 `[tool.ruff]`，装了 ruff 就 `ruff check .`。
 
 ## 几条不能破的约束

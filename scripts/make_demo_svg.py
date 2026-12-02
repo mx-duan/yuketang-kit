@@ -36,7 +36,7 @@ LINES: list[tuple[str, str]] = [
     ("雨课堂课件导出 0.1.0", FG),
     ("仓库：D:\\tools\\yuketang-kit", DIM),
     ("", FG),
-    ("  ✓ Python     3.13.17（需要 3.9+）", FG),
+    ("  ✓ Python     3.13.17（需要 3.10+）", FG),
     ("  ✓ vendor 目录  D:\\tools\\yuketang-kit\\vendor", FG),
     ("  ✓ 上游模块       yuketang_courseware 0.5.10", FG),
     ("  ✓ 状态目录       D:\\tools\\yuketang-kit\\.state\\data", FG),

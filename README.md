@@ -32,7 +32,7 @@
 
 ## 快速开始
 
-需要 Python 3.9+（不需要装任何第三方包；只有 `merge` 需要 `pypdf`）。
+需要 Python 3.10+（不需要装任何第三方包；只有 `merge` 需要 `pypdf`）。
 
 ```bash
 git clone https://github.com/mx-duan/yuketang-kit.git
@@ -81,7 +81,7 @@ $ python -m ytk doctor
 雨课堂课件导出 0.1.0
 仓库：D:\tools\yuketang-kit
 
-  ✓ Python     3.13.17（需要 3.9+）
+  ✓ Python     3.13.17（需要 3.10+）
   ✓ vendor 目录  D:\tools\yuketang-kit\vendor
   ✓ 上游模块       yuketang_courseware 0.5.10
   ✓ 状态目录       D:\tools\yuketang-kit\.state\data
