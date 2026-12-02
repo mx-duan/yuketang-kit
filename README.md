@@ -1,5 +1,9 @@
 # 雨课堂课件导出（yuketang-kit）
 
+[![tests](https://github.com/mx-duan/yuketang-kit/actions/workflows/tests.yml/badge.svg)](https://github.com/mx-duan/yuketang-kit/actions/workflows/tests.yml)
+[![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
+
 把雨课堂网页端「课上放过的幻灯片」导出成按讲分好的 PDF，方便离线复习。
 
 > 这是 [zjfklss/yuketang-courseware](https://github.com/zjfklss/yuketang-courseware)（MIT）的**包装与整合**：
