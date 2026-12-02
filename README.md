@@ -130,7 +130,7 @@ python -m ytk merge "雨课堂课件/工程数学HC（1）"
 > **一个真实踩过的坑**：有些讲次名本身就带 `-数字`（`1-7`、`4-4`、`第12章…（4）`）。
 > 所以只有同组 ≥2 份才合并，单个文件绝不改名——否则 `4-4.pdf` 会被误改成 `4.pdf`。
 
-## 便携版（给没装 Python 的同学）
+## 便携版
 
 ```bash
 python scripts/build_portable.py --out dist
@@ -158,13 +158,13 @@ python -m ytk export --url "..." -- --tidy --dry-run
 
 ```
 ytk/          本仓库的代码：统一 CLI、纯接口实现、分册合并、自检
-vendor/       上游 yuketang_courseware（v0.5.10，MIT，原样保留）
+vendor/       上游 yuketang_courseware
 scripts/      Windows 启动器、便携版打包、示意图生成
-tests/        纯标准库单测（PDF 直嵌、分册分组、Cookie 解析、参数翻译）
-docs/         原理与排错（六个坑的成因与修法）、手动上传指南
+tests/        纯标准库单测
+docs/         原理与排错、手动上传指南
 ```
 
-## 原理（一句话版）
+## 原理
 
 雨课堂把每页幻灯片当图片发：`课程 → 课堂活动 → 讲次 → 演示文稿 → 每页 cover 图`。
 把每页原图按页号取回来，按 `/DCTDecode` 直接塞进 PDF，就是一份无损讲义。
