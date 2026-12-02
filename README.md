@@ -33,7 +33,7 @@
 需要 Python 3.9+（不需要装任何第三方包；只有 `merge` 需要 `pypdf`）。
 
 ```bash
-git clone <本仓库地址>
+git clone https://github.com/mx-duan/yuketang-kit.git
 cd yuketang-kit
 python -m ytk doctor          # 先自检：Python、vendor、浏览器、状态目录
 ```
