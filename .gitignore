@@ -1,0 +1,30 @@
+# 运行期状态：浏览器配置（含登录 Cookie）、缓存、下载指纹
+.state/
+.data/
+.cache/
+.tmp/
+.pylibs/
+
+# 导出的课件本身就是老师的版权内容，不要进仓库
+雨课堂课件/
+*.pdf
+*.part
+
+# 凭据
+cookie.txt
+*.cookie
+*.token
+
+# 打包产物
+*.exe
+dist/
+build/
+yuketang-kit-portable/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/

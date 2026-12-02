@@ -1,0 +1,13 @@
+* text=auto eol=lf
+
+# 批处理必须是 CRLF：用 LF 时 cmd 会把 if 块、括号与引号解析错乱，
+# 报出 '1"'、'rlevel'、'3.9' 这类「被切断的命令」。
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# 二进制，不要做行尾转换
+*.pdf binary
+*.png binary
+*.jpg binary
+*.zip binary
+*.exe binary
