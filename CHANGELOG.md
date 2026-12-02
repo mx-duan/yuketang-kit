@@ -1,5 +1,11 @@
 # 更新记录
 
+## 未发布
+
+- README 顶部增加终端示意图 `docs/demo.svg`，由 `scripts/make_demo_svg.py` 生成（纯 SVG，无外部依赖）
+- 新增 `CONTRIBUTING.md`：项目定位、升级上游的步骤、四条不能破的约束
+- 新增 `tests/test_paths.py`：默认输出目录、XDG 重定向、状态目录可写
+
 ## v0.1.0（2026-12-02）
 
 首个可分发版本。相对「直接用上游脚本」的变化：

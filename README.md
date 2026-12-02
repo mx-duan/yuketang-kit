@@ -6,6 +6,8 @@
 > 抓取与 PDF 合成都来自上游，本仓库做的是统一入口、纯接口模式、分册合并、便携打包与文档。
 > 上游版权归其作者所有，详见 [NOTICE.md](NOTICE.md)。
 
+![运行示例](docs/demo.svg)
+
 ## 它解决什么问题
 
 | 痛点 | 常见做法 | 为什么不够 |
@@ -157,7 +159,7 @@ python -m ytk export --url "..." -- --tidy --dry-run
 ```
 ytk/          本仓库的代码：统一 CLI、纯接口实现、分册合并、自检
 vendor/       上游 yuketang_courseware（v0.5.10，MIT，原样保留）
-scripts/      Windows 启动器、便携版打包
+scripts/      Windows 启动器、便携版打包、示意图生成
 tests/        纯标准库单测（PDF 直嵌、分册分组、Cookie 解析、参数翻译）
 docs/         原理与排错（六个坑的成因与修法）、手动上传指南
 ```
