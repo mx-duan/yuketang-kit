@@ -72,6 +72,35 @@ python -m ytk pull --course 工程数学
 
 > `cookie.txt` 已在 `.gitignore` 里。它等价于临时通行证，用完点一下「退出登录」即失效。
 
+## 跑起来是什么样
+
+```text
+$ python -m ytk doctor
+雨课堂课件导出 0.1.0
+仓库：D:\tools\yuketang-kit
+
+  ✓ Python     3.13.17（需要 3.9+）
+  ✓ vendor 目录  D:\tools\yuketang-kit\vendor
+  ✓ 上游模块       yuketang_courseware 0.5.10
+  ✓ 状态目录       D:\tools\yuketang-kit\.state\data
+  ✓ 浏览器        C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
+  ✓ pypdf      已装，可用 merge
+
+必需项全部通过。
+
+$ python -m ytk export --url "https://www.yuketang.cn/v2/web/index" --course 工程数学
+工程数学HC（1）（202502）  可下载讲次 16
+  ✓ 第六章 数值积分与数值微分
+  ✓ 5.2  相似对角化
+  ...
+
+[1/16] 工程数学HC（1） / 第六章 数值积分与数值微分
+    已下载：第六章 数值积分与数值微分-1.pdf（70 页）
+    已下载：第六章 数值积分与数值微分-2.pdf（72 页）
+...
+已下载 16，已有跳过 0，无幻灯片 0，失败 0
+```
+
 ## 输出结构
 
 ```
@@ -130,7 +159,7 @@ ytk/          本仓库的代码：统一 CLI、纯接口实现、分册合并�
 vendor/       上游 yuketang_courseware（v0.5.10，MIT，原样保留）
 scripts/      Windows 启动器、便携版打包
 tests/        纯标准库单测（PDF 直嵌、分册分组、Cookie 解析、参数翻译）
-docs/         原理与排错笔记
+docs/         原理与排错（六个坑的成因与修法）、手动上传指南
 ```
 
 ## 原理（一句话版）
